@@ -1,0 +1,510 @@
+nohup: ignoring input
+| distributed init (rank 0): env://, gpu 0
+| distributed init (rank 1): env://, gpu 1
+Namespace(batch_size=1024, epochs=600, update_freq=1, save_ckpt_freq=10, robust_test=None, model='beit_base_patch16_ECG', qkv_bias=True, rel_pos_bias=True, abs_pos_emb=False, layer_scale_init_value=0.1, input_size=224, drop=0.0, attn_drop_rate=0.0, drop_path=0.98, disable_eval_during_finetuning=False, model_ema=False, model_ema_decay=0.9999, model_ema_force_cpu=False, opt='adamw', opt_eps=1e-08, opt_betas=None, clip_grad=None, momentum=0.9, weight_decay=0.05, weight_decay_end=None, lr=5e-05, layer_decay=0.75, warmup_lr=1e-06, min_lr=1e-06, warmup_epochs=20, warmup_steps=-1, color_jitter=0.4, aa='rand-m9-mstd0.5-inc1', smoothing=0.1, train_interpolation='bicubic', crop_pct=None, reprob=0.25, remode='pixel', recount=1, resplit=False, mixup=0.0, cutmix=0.0, cutmix_minmax=None, mixup_prob=1.0, mixup_switch_prob=0.5, mixup_mode='batch', finetune='/data/szyl/result/ecg_pre_p64/checkpoint-1019.pth', model_key='model|module', model_prefix='', model_filter_name='', init_scale=0.001, use_mean_pooling=True, disable_weight_decay_on_rel_pos_bias=False, data_path='/datasets01/imagenet_full_size/061417/', image_folder_class_index_file=None, eval_data_path=None, nb_classes=2, load_tar=False, imagenet_default_mean_and_std=True, data_set='IMNET', output_dir='/data/szyl/result/results_finetun_xinshuai_811s43/', log_dir='/data/szyl/result/results_finetun_xinshuai_811s43/', device='cuda', seed=0, resume='', auto_resume=True, save_ckpt=True, start_epoch=0, eval=False, dist_eval=True, num_workers=0, pin_mem=True, data_file_x='/data/szyl/xs_notxs/original_811_seed50/x_train.npy', data_file_y='/data/szyl/xs_notxs/original_811_seed50/y_train.npy', data_file_x_val='/data/szyl/xs_notxs/original_811_seed50/x_val.npy', data_file_y_val='/data/szyl/xs_notxs/original_811_seed50/y_val.npy', world_size=2, local_rank=0, dist_on_itp=False, dist_url='env://', enable_deepspeed=False, rank=0, gpu=0, distributed=True, dist_backend='nccl')
+Unique labels and their counts: {0: 5000, 1: 5000}
+Number of the class = 2
+Unique labels and their counts: {0: 2753, 1: 14}
+Number of the class = 2
+Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7fa7b04d00a0>
+Warning: Enabling distributed evaluation with an eval dataset not divisible by process number. This will slightly alter validation results as extra duplicate entries are added to achieve equal num of samples per-process.
+Patch size = 64
+Warning: Missing keys in the checkpoint:
+{'fc_norm.weight', 'fc_norm.bias', 'head.bias', 'head.weight'}
+Warning: Unexpected keys in the checkpoint:
+{'cls_pt_layers.1.mlp.fc1.weight', 'blocks.11.norm1.bias', 'blocks.8.mlp.fc1.bias', 'blocks.10.attn.q_bias', 'cls_pt_layers.1.attn.qkv.weight', 'cls_pt_layers.1.attn.v_bias', 'norm.weight', 'blocks.2.norm1.bias', 'blocks.2.norm2.weight', 'blocks.3.attn.proj.weight', 'blocks.2.attn.qkv.weight', 'blocks.3.norm2.bias', 'blocks.10.mlp.fc2.bias', 'blocks.6.norm2.bias', 'blocks.11.attn.qkv.weight', 'cls_pt_layers.1.gamma_1', 'blocks.4.mlp.fc2.bias', 'blocks.3.attn.qkv.weight', 'blocks.9.attn.proj.weight', 'blocks.11.attn.proj.weight', 'cls_pt_layers.0.attn.v_bias', 'blocks.3.attn.v_bias', 'blocks.8.norm1.weight', 'blocks.4.mlp.fc1.weight', 'cls_pt_layers.1.mlp.fc2.bias', 'blocks.8.attn.proj.weight', 'blocks.11.mlp.fc2.weight', 'blocks.4.mlp.fc1.bias', 'blocks.8.norm1.bias', 'blocks.9.attn.proj.bias', 'blocks.6.mlp.fc2.bias', 'blocks.6.mlp.fc1.weight', 'blocks.11.mlp.fc1.weight', 'blocks.6.attn.q_bias', 'cls_pt_layers.0.mlp.fc2.bias', 'blocks.8.norm2.weight', 'blocks.6.gamma_1', 'blocks.2.attn.proj.bias', 'blocks.11.gamma_2', 'cls_pt_layers.0.mlp.fc2.weight', 'blocks.2.norm2.bias', 'blocks.10.mlp.fc1.bias', 'cls_pt_layers.1.attn.proj.bias', 'blocks.7.attn.q_bias', 'blocks.11.attn.proj.bias', 'blocks.7.gamma_1', 'blocks.5.attn.proj.bias', 'blocks.2.attn.v_bias', 'blocks.3.gamma_2', 'blocks.5.gamma_2', 'blocks.4.attn.v_bias', 'cls_pt_layers.0.gamma_1', 'blocks.4.attn.qkv.weight', 'blocks.5.attn.qkv.weight', 'blocks.4.attn.proj.weight', 'blocks.3.norm1.weight', 'blocks.3.norm2.weight', 'lm_head.bias', 'blocks.9.attn.qkv.weight', 'blocks.5.mlp.fc2.bias', 'blocks.7.attn.proj.weight', 'blocks.9.gamma_1', 'cls_pt_layers.0.norm2.bias', 'blocks.2.attn.q_bias', 'blocks.5.mlp.fc1.weight', 'blocks.10.attn.qkv.weight', 'cls_pt_layers.1.norm1.weight', 'blocks.10.attn.proj.weight', 'blocks.4.mlp.fc2.weight', 'blocks.6.norm2.weight', 'blocks.9.mlp.fc2.bias', 'blocks.3.norm1.bias', 'blocks.2.gamma_1', 'cls_pt_layers.1.norm2.weight', 'blocks.9.mlp.fc1.weight', 'blocks.11.mlp.fc1.bias', 'blocks.9.norm2.bias', 'blocks.4.gamma_1', 'blocks.7.attn.qkv.weight', 'blocks.3.gamma_1', 'cls_pt_layers.0.norm1.weight', 'blocks.10.gamma_2', 'blocks.10.attn.proj.bias', 'cls_pt_layers.0.mlp.fc1.weight', 'cls_pt_layers.1.mlp.fc2.weight', 'blocks.6.attn.proj.weight', 'rel_pos_bias.relative_position_bias_table', 'blocks.3.attn.q_bias', 'blocks.7.gamma_2', 'blocks.2.mlp.fc2.bias', 'blocks.9.norm2.weight', 'blocks.7.norm1.bias', 'cls_pt_layers.0.norm2.weight', 'blocks.5.gamma_1', 'blocks.5.norm2.weight', 'blocks.7.mlp.fc2.weight', 'blocks.7.mlp.fc1.weight', 'blocks.5.attn.q_bias', 'blocks.6.attn.proj.bias', 'blocks.4.attn.q_bias', 'blocks.10.mlp.fc2.weight', 'cls_pt_layers.0.mlp.fc1.bias', 'cls_pt_layers.0.attn.proj.weight', 'blocks.4.attn.proj.bias', 'blocks.2.mlp.fc1.weight', 'blocks.4.norm1.bias', 'blocks.2.attn.proj.weight', 'blocks.5.norm1.weight', 'blocks.7.norm2.weight', 'blocks.2.mlp.fc2.weight', 'mask_token', 'cls_pt_layers.1.attn.q_bias', 'blocks.6.norm1.weight', 'blocks.6.mlp.fc2.weight', 'blocks.9.gamma_2', 'blocks.8.attn.proj.bias', 'blocks.2.gamma_2', 'blocks.3.mlp.fc1.bias', 'blocks.2.norm1.weight', 'blocks.8.attn.v_bias', 'blocks.10.norm1.bias', 'blocks.11.attn.q_bias', 'blocks.11.attn.v_bias', 'blocks.9.attn.q_bias', 'blocks.11.norm1.weight', 'blocks.10.attn.v_bias', 'blocks.10.norm1.weight', 'blocks.7.mlp.fc2.bias', 'blocks.9.mlp.fc2.weight', 'blocks.8.attn.q_bias', 'blocks.5.mlp.fc1.bias', 'blocks.7.mlp.fc1.bias', 'blocks.4.gamma_2', 'blocks.5.norm2.bias', 'cls_pt_layers.1.attn.proj.weight', 'blocks.11.gamma_1', 'blocks.8.mlp.fc2.bias', 'blocks.8.mlp.fc2.weight', 'cls_pt_layers.1.norm2.bias', 'blocks.6.attn.v_bias', 'blocks.5.attn.proj.weight', 'norm.bias', 'blocks.8.gamma_2', 'cls_pt_layers.0.gamma_2', 'blocks.7.attn.v_bias', 'blocks.2.mlp.fc1.bias', 'blocks.4.norm2.weight', 'blocks.4.norm2.bias', 'blocks.8.norm2.bias', 'blocks.3.mlp.fc2.weight', 'blocks.10.norm2.weight', 'blocks.8.attn.qkv.weight', 'blocks.8.gamma_1', 'blocks.7.norm2.bias', 'cls_pt_layers.0.norm1.bias', 'blocks.5.attn.v_bias', 'cls_pt_layers.1.norm1.bias', 'blocks.5.mlp.fc2.weight', 'blocks.9.mlp.fc1.bias', 'cls_pt_layers.0.attn.proj.bias', 'blocks.8.mlp.fc1.weight', 'blocks.9.norm1.bias', 'blocks.4.norm1.weight', 'blocks.9.norm1.weight', 'blocks.6.gamma_2', 'blocks.6.attn.qkv.weight', 'blocks.10.norm2.bias', 'blocks.3.mlp.fc1.weight', 'blocks.5.norm1.bias', 'blocks.11.norm2.weight', 'lm_head.weight', 'cls_pt_layers.1.gamma_2', 'rel_pos_bias.relative_position_index', 'blocks.6.norm1.bias', 'blocks.11.norm2.bias', 'cls_pt_layers.1.mlp.fc1.bias', 'blocks.3.mlp.fc2.bias', 'cls_pt_layers.0.attn.q_bias', 'blocks.9.attn.v_bias', 'blocks.10.mlp.fc1.weight', 'blocks.7.norm1.weight', 'cls_pt_layers.0.attn.qkv.weight', 'blocks.6.mlp.fc1.bias', 'blocks.10.gamma_1', 'blocks.11.mlp.fc2.bias', 'blocks.3.attn.proj.bias', 'blocks.7.attn.proj.bias'}
+Checkpoint loaded from /data/szyl/result/ecg_pre_p64/checkpoint-1019.pth
+Warning: Missing keys in the checkpoint:
+{'fc_norm.weight', 'fc_norm.bias', 'head.bias', 'head.weight'}
+Warning: Unexpected keys in the checkpoint:
+{'cls_pt_layers.1.mlp.fc1.weight', 'blocks.11.norm1.bias', 'blocks.8.mlp.fc1.bias', 'blocks.10.attn.q_bias', 'cls_pt_layers.1.attn.qkv.weight', 'cls_pt_layers.1.attn.v_bias', 'norm.weight', 'blocks.2.norm1.bias', 'blocks.2.norm2.weight', 'blocks.3.attn.proj.weight', 'blocks.2.attn.qkv.weight', 'blocks.3.norm2.bias', 'blocks.10.mlp.fc2.bias', 'blocks.6.norm2.bias', 'blocks.11.attn.qkv.weight', 'cls_pt_layers.1.gamma_1', 'blocks.4.mlp.fc2.bias', 'blocks.3.attn.qkv.weight', 'blocks.9.attn.proj.weight', 'blocks.11.attn.proj.weight', 'cls_pt_layers.0.attn.v_bias', 'blocks.3.attn.v_bias', 'blocks.8.norm1.weight', 'blocks.4.mlp.fc1.weight', 'cls_pt_layers.1.mlp.fc2.bias', 'blocks.8.attn.proj.weight', 'blocks.11.mlp.fc2.weight', 'blocks.4.mlp.fc1.bias', 'blocks.8.norm1.bias', 'blocks.9.attn.proj.bias', 'blocks.6.mlp.fc2.bias', 'blocks.6.mlp.fc1.weight', 'blocks.11.mlp.fc1.weight', 'blocks.6.attn.q_bias', 'cls_pt_layers.0.mlp.fc2.bias', 'blocks.8.norm2.weight', 'blocks.6.gamma_1', 'blocks.2.attn.proj.bias', 'blocks.11.gamma_2', 'cls_pt_layers.0.mlp.fc2.weight', 'blocks.2.norm2.bias', 'blocks.10.mlp.fc1.bias', 'cls_pt_layers.1.attn.proj.bias', 'blocks.7.attn.q_bias', 'blocks.11.attn.proj.bias', 'blocks.7.gamma_1', 'blocks.5.attn.proj.bias', 'blocks.2.attn.v_bias', 'blocks.3.gamma_2', 'blocks.5.gamma_2', 'blocks.4.attn.v_bias', 'cls_pt_layers.0.gamma_1', 'blocks.4.attn.qkv.weight', 'blocks.5.attn.qkv.weight', 'blocks.4.attn.proj.weight', 'blocks.3.norm1.weight', 'blocks.3.norm2.weight', 'lm_head.bias', 'blocks.9.attn.qkv.weight', 'blocks.5.mlp.fc2.bias', 'blocks.7.attn.proj.weight', 'blocks.9.gamma_1', 'cls_pt_layers.0.norm2.bias', 'blocks.2.attn.q_bias', 'blocks.5.mlp.fc1.weight', 'blocks.10.attn.qkv.weight', 'cls_pt_layers.1.norm1.weight', 'blocks.10.attn.proj.weight', 'blocks.4.mlp.fc2.weight', 'blocks.6.norm2.weight', 'blocks.9.mlp.fc2.bias', 'blocks.3.norm1.bias', 'blocks.2.gamma_1', 'cls_pt_layers.1.norm2.weight', 'blocks.9.mlp.fc1.weight', 'blocks.11.mlp.fc1.bias', 'blocks.9.norm2.bias', 'blocks.4.gamma_1', 'blocks.7.attn.qkv.weight', 'blocks.3.gamma_1', 'cls_pt_layers.0.norm1.weight', 'blocks.10.gamma_2', 'blocks.10.attn.proj.bias', 'cls_pt_layers.0.mlp.fc1.weight', 'cls_pt_layers.1.mlp.fc2.weight', 'blocks.6.attn.proj.weight', 'rel_pos_bias.relative_position_bias_table', 'blocks.3.attn.q_bias', 'blocks.7.gamma_2', 'blocks.2.mlp.fc2.bias', 'blocks.9.norm2.weight', 'blocks.7.norm1.bias', 'cls_pt_layers.0.norm2.weight', 'blocks.5.gamma_1', 'blocks.5.norm2.weight', 'blocks.7.mlp.fc2.weight', 'blocks.7.mlp.fc1.weight', 'blocks.5.attn.q_bias', 'blocks.6.attn.proj.bias', 'blocks.4.attn.q_bias', 'blocks.10.mlp.fc2.weight', 'cls_pt_layers.0.mlp.fc1.bias', 'cls_pt_layers.0.attn.proj.weight', 'blocks.4.attn.proj.bias', 'blocks.2.mlp.fc1.weight', 'blocks.4.norm1.bias', 'blocks.2.attn.proj.weight', 'blocks.5.norm1.weight', 'blocks.7.norm2.weight', 'blocks.2.mlp.fc2.weight', 'mask_token', 'cls_pt_layers.1.attn.q_bias', 'blocks.6.norm1.weight', 'blocks.6.mlp.fc2.weight', 'blocks.9.gamma_2', 'blocks.8.attn.proj.bias', 'blocks.2.gamma_2', 'blocks.3.mlp.fc1.bias', 'blocks.2.norm1.weight', 'blocks.8.attn.v_bias', 'blocks.10.norm1.bias', 'blocks.11.attn.q_bias', 'blocks.11.attn.v_bias', 'blocks.9.attn.q_bias', 'blocks.11.norm1.weight', 'blocks.10.attn.v_bias', 'blocks.10.norm1.weight', 'blocks.7.mlp.fc2.bias', 'blocks.9.mlp.fc2.weight', 'blocks.8.attn.q_bias', 'blocks.5.mlp.fc1.bias', 'blocks.7.mlp.fc1.bias', 'blocks.4.gamma_2', 'blocks.5.norm2.bias', 'cls_pt_layers.1.attn.proj.weight', 'blocks.11.gamma_1', 'blocks.8.mlp.fc2.bias', 'blocks.8.mlp.fc2.weight', 'cls_pt_layers.1.norm2.bias', 'blocks.6.attn.v_bias', 'blocks.5.attn.proj.weight', 'norm.bias', 'blocks.8.gamma_2', 'cls_pt_layers.0.gamma_2', 'blocks.7.attn.v_bias', 'blocks.2.mlp.fc1.bias', 'blocks.4.norm2.weight', 'blocks.4.norm2.bias', 'blocks.8.norm2.bias', 'blocks.3.mlp.fc2.weight', 'blocks.10.norm2.weight', 'blocks.8.attn.qkv.weight', 'blocks.8.gamma_1', 'blocks.7.norm2.bias', 'cls_pt_layers.0.norm1.bias', 'blocks.5.attn.v_bias', 'cls_pt_layers.1.norm1.bias', 'blocks.5.mlp.fc2.weight', 'blocks.9.mlp.fc1.bias', 'cls_pt_layers.0.attn.proj.bias', 'blocks.8.mlp.fc1.weight', 'blocks.9.norm1.bias', 'blocks.4.norm1.weight', 'blocks.9.norm1.weight', 'blocks.6.gamma_2', 'blocks.6.attn.qkv.weight', 'blocks.10.norm2.bias', 'blocks.3.mlp.fc1.weight', 'blocks.5.norm1.bias', 'blocks.11.norm2.weight', 'lm_head.weight', 'cls_pt_layers.1.gamma_2', 'rel_pos_bias.relative_position_index', 'blocks.6.norm1.bias', 'blocks.11.norm2.bias', 'cls_pt_layers.1.mlp.fc1.bias', 'blocks.3.mlp.fc2.bias', 'cls_pt_layers.0.attn.q_bias', 'blocks.9.attn.v_bias', 'blocks.10.mlp.fc1.weight', 'blocks.7.norm1.weight', 'cls_pt_layers.0.attn.qkv.weight', 'blocks.6.mlp.fc1.bias', 'blocks.10.gamma_1', 'blocks.11.mlp.fc2.bias', 'blocks.3.attn.proj.bias', 'blocks.7.attn.proj.bias'}
+Checkpoint loaded from /data/szyl/result/ecg_pre_p64/checkpoint-1019.pth
+Load ckpt from /data/szyl/result/ecg_pre_p64/checkpoint-1019.pth
+Load state_dict by model_key = model
+Key head.weight not found in checkpoint or state_dict
+Key head.bias not found in checkpoint or state_dict
+Expand the shared relative position embedding to each transformer block.
+Processing key: cls_token
+Processing key: mask_token
+Processing key: patch_embed.proj.weight
+Processing key: patch_embed.proj.bias
+Processing key: rel_pos_bias.relative_position_index
+Processing key: blocks.0.gamma_1
+Processing key: blocks.0.gamma_2
+Processing key: blocks.0.norm1.weight
+Processing key: blocks.0.norm1.bias
+Processing key: blocks.0.attn.q_bias
+Processing key: blocks.0.attn.v_bias
+Processing key: blocks.0.attn.qkv.weight
+Processing key: blocks.0.attn.proj.weight
+Processing key: blocks.0.attn.proj.bias
+Processing key: blocks.0.norm2.weight
+Processing key: blocks.0.norm2.bias
+Processing key: blocks.0.mlp.fc1.weight
+Processing key: blocks.0.mlp.fc1.bias
+Processing key: blocks.0.mlp.fc2.weight
+Processing key: blocks.0.mlp.fc2.bias
+Processing key: blocks.1.gamma_1
+Processing key: blocks.1.gamma_2
+Processing key: blocks.1.norm1.weight
+Processing key: blocks.1.norm1.bias
+Processing key: blocks.1.attn.q_bias
+Processing key: blocks.1.attn.v_bias
+Processing key: blocks.1.attn.qkv.weight
+Processing key: blocks.1.attn.proj.weight
+Processing key: blocks.1.attn.proj.bias
+Processing key: blocks.1.norm2.weight
+Processing key: blocks.1.norm2.bias
+Processing key: blocks.1.mlp.fc1.weight
+Processing key: blocks.1.mlp.fc1.bias
+Processing key: blocks.1.mlp.fc2.weight
+Processing key: blocks.1.mlp.fc2.bias
+Processing key: blocks.2.gamma_1
+Processing key: blocks.2.gamma_2
+Processing key: blocks.2.norm1.weight
+Processing key: blocks.2.norm1.bias
+Processing key: blocks.2.attn.q_bias
+Processing key: blocks.2.attn.v_bias
+Processing key: blocks.2.attn.qkv.weight
+Processing key: blocks.2.attn.proj.weight
+Processing key: blocks.2.attn.proj.bias
+Processing key: blocks.2.norm2.weight
+Processing key: blocks.2.norm2.bias
+Processing key: blocks.2.mlp.fc1.weight
+Processing key: blocks.2.mlp.fc1.bias
+Processing key: blocks.2.mlp.fc2.weight
+Processing key: blocks.2.mlp.fc2.bias
+Processing key: blocks.3.gamma_1
+Processing key: blocks.3.gamma_2
+Processing key: blocks.3.norm1.weight
+Processing key: blocks.3.norm1.bias
+Processing key: blocks.3.attn.q_bias
+Processing key: blocks.3.attn.v_bias
+Processing key: blocks.3.attn.qkv.weight
+Processing key: blocks.3.attn.proj.weight
+Processing key: blocks.3.attn.proj.bias
+Processing key: blocks.3.norm2.weight
+Processing key: blocks.3.norm2.bias
+Processing key: blocks.3.mlp.fc1.weight
+Processing key: blocks.3.mlp.fc1.bias
+Processing key: blocks.3.mlp.fc2.weight
+Processing key: blocks.3.mlp.fc2.bias
+Processing key: blocks.4.gamma_1
+Processing key: blocks.4.gamma_2
+Processing key: blocks.4.norm1.weight
+Processing key: blocks.4.norm1.bias
+Processing key: blocks.4.attn.q_bias
+Processing key: blocks.4.attn.v_bias
+Processing key: blocks.4.attn.qkv.weight
+Processing key: blocks.4.attn.proj.weight
+Processing key: blocks.4.attn.proj.bias
+Processing key: blocks.4.norm2.weight
+Processing key: blocks.4.norm2.bias
+Processing key: blocks.4.mlp.fc1.weight
+Processing key: blocks.4.mlp.fc1.bias
+Processing key: blocks.4.mlp.fc2.weight
+Processing key: blocks.4.mlp.fc2.bias
+Processing key: blocks.5.gamma_1
+Processing key: blocks.5.gamma_2
+Processing key: blocks.5.norm1.weight
+Processing key: blocks.5.norm1.bias
+Processing key: blocks.5.attn.q_bias
+Processing key: blocks.5.attn.v_bias
+Processing key: blocks.5.attn.qkv.weight
+Processing key: blocks.5.attn.proj.weight
+Processing key: blocks.5.attn.proj.bias
+Processing key: blocks.5.norm2.weight
+Processing key: blocks.5.norm2.bias
+Processing key: blocks.5.mlp.fc1.weight
+Processing key: blocks.5.mlp.fc1.bias
+Processing key: blocks.5.mlp.fc2.weight
+Processing key: blocks.5.mlp.fc2.bias
+Processing key: blocks.6.gamma_1
+Processing key: blocks.6.gamma_2
+Processing key: blocks.6.norm1.weight
+Processing key: blocks.6.norm1.bias
+Processing key: blocks.6.attn.q_bias
+Processing key: blocks.6.attn.v_bias
+Processing key: blocks.6.attn.qkv.weight
+Processing key: blocks.6.attn.proj.weight
+Processing key: blocks.6.attn.proj.bias
+Processing key: blocks.6.norm2.weight
+Processing key: blocks.6.norm2.bias
+Processing key: blocks.6.mlp.fc1.weight
+Processing key: blocks.6.mlp.fc1.bias
+Processing key: blocks.6.mlp.fc2.weight
+Processing key: blocks.6.mlp.fc2.bias
+Processing key: blocks.7.gamma_1
+Processing key: blocks.7.gamma_2
+Processing key: blocks.7.norm1.weight
+Processing key: blocks.7.norm1.bias
+Processing key: blocks.7.attn.q_bias
+Processing key: blocks.7.attn.v_bias
+Processing key: blocks.7.attn.qkv.weight
+Processing key: blocks.7.attn.proj.weight
+Processing key: blocks.7.attn.proj.bias
+Processing key: blocks.7.norm2.weight
+Processing key: blocks.7.norm2.bias
+Processing key: blocks.7.mlp.fc1.weight
+Processing key: blocks.7.mlp.fc1.bias
+Processing key: blocks.7.mlp.fc2.weight
+Processing key: blocks.7.mlp.fc2.bias
+Processing key: blocks.8.gamma_1
+Processing key: blocks.8.gamma_2
+Processing key: blocks.8.norm1.weight
+Processing key: blocks.8.norm1.bias
+Processing key: blocks.8.attn.q_bias
+Processing key: blocks.8.attn.v_bias
+Processing key: blocks.8.attn.qkv.weight
+Processing key: blocks.8.attn.proj.weight
+Processing key: blocks.8.attn.proj.bias
+Processing key: blocks.8.norm2.weight
+Processing key: blocks.8.norm2.bias
+Processing key: blocks.8.mlp.fc1.weight
+Processing key: blocks.8.mlp.fc1.bias
+Processing key: blocks.8.mlp.fc2.weight
+Processing key: blocks.8.mlp.fc2.bias
+Processing key: blocks.9.gamma_1
+Processing key: blocks.9.gamma_2
+Processing key: blocks.9.norm1.weight
+Processing key: blocks.9.norm1.bias
+Processing key: blocks.9.attn.q_bias
+Processing key: blocks.9.attn.v_bias
+Processing key: blocks.9.attn.qkv.weight
+Processing key: blocks.9.attn.proj.weight
+Processing key: blocks.9.attn.proj.bias
+Processing key: blocks.9.norm2.weight
+Processing key: blocks.9.norm2.bias
+Processing key: blocks.9.mlp.fc1.weight
+Processing key: blocks.9.mlp.fc1.bias
+Processing key: blocks.9.mlp.fc2.weight
+Processing key: blocks.9.mlp.fc2.bias
+Processing key: blocks.10.gamma_1
+Processing key: blocks.10.gamma_2
+Processing key: blocks.10.norm1.weight
+Processing key: blocks.10.norm1.bias
+Processing key: blocks.10.attn.q_bias
+Processing key: blocks.10.attn.v_bias
+Processing key: blocks.10.attn.qkv.weight
+Processing key: blocks.10.attn.proj.weight
+Processing key: blocks.10.attn.proj.bias
+Processing key: blocks.10.norm2.weight
+Processing key: blocks.10.norm2.bias
+Processing key: blocks.10.mlp.fc1.weight
+Processing key: blocks.10.mlp.fc1.bias
+Processing key: blocks.10.mlp.fc2.weight
+Processing key: blocks.10.mlp.fc2.bias
+Processing key: blocks.11.gamma_1
+Processing key: blocks.11.gamma_2
+Processing key: blocks.11.norm1.weight
+Processing key: blocks.11.norm1.bias
+Processing key: blocks.11.attn.q_bias
+Processing key: blocks.11.attn.v_bias
+Processing key: blocks.11.attn.qkv.weight
+Processing key: blocks.11.attn.proj.weight
+Processing key: blocks.11.attn.proj.bias
+Processing key: blocks.11.norm2.weight
+Processing key: blocks.11.norm2.bias
+Processing key: blocks.11.mlp.fc1.weight
+Processing key: blocks.11.mlp.fc1.bias
+Processing key: blocks.11.mlp.fc2.weight
+Processing key: blocks.11.mlp.fc2.bias
+Processing key: norm.weight
+Processing key: norm.bias
+Processing key: lm_head.weight
+Processing key: lm_head.bias
+Processing key: cls_pt_layers.0.gamma_1
+Processing key: cls_pt_layers.0.gamma_2
+Processing key: cls_pt_layers.0.norm1.weight
+Processing key: cls_pt_layers.0.norm1.bias
+Processing key: cls_pt_layers.0.attn.q_bias
+Processing key: cls_pt_layers.0.attn.v_bias
+Processing key: cls_pt_layers.0.attn.qkv.weight
+Processing key: cls_pt_layers.0.attn.proj.weight
+Processing key: cls_pt_layers.0.attn.proj.bias
+Processing key: cls_pt_layers.0.norm2.weight
+Processing key: cls_pt_layers.0.norm2.bias
+Processing key: cls_pt_layers.0.mlp.fc1.weight
+Processing key: cls_pt_layers.0.mlp.fc1.bias
+Processing key: cls_pt_layers.0.mlp.fc2.weight
+Processing key: cls_pt_layers.0.mlp.fc2.bias
+Processing key: cls_pt_layers.1.gamma_1
+Processing key: cls_pt_layers.1.gamma_2
+Processing key: cls_pt_layers.1.norm1.weight
+Processing key: cls_pt_layers.1.norm1.bias
+Processing key: cls_pt_layers.1.attn.q_bias
+Processing key: cls_pt_layers.1.attn.v_bias
+Processing key: cls_pt_layers.1.attn.qkv.weight
+Processing key: cls_pt_layers.1.attn.proj.weight
+Processing key: cls_pt_layers.1.attn.proj.bias
+Processing key: cls_pt_layers.1.norm2.weight
+Processing key: cls_pt_layers.1.norm2.bias
+Processing key: cls_pt_layers.1.mlp.fc1.weight
+Processing key: cls_pt_layers.1.mlp.fc1.bias
+Processing key: cls_pt_layers.1.mlp.fc2.weight
+Processing key: cls_pt_layers.1.mlp.fc2.bias
+Processing key: blocks.0.attn.relative_position_bias_table
+Key blocks.0.attn.relative_position_bias_table not found in model state_dict, skipping interpolation.
+Processing key: blocks.1.attn.relative_position_bias_table
+Key blocks.1.attn.relative_position_bias_table not found in model state_dict, skipping interpolation.
+Weights of VisionTransformerECG not initialized from pretrained model: ['fc_norm.weight', 'fc_norm.bias', 'head.weight', 'head.bias']
+Weights from pretrained model not used in VisionTransformerECG: ['mask_token', 'lm_head.weight', 'lm_head.bias', 'cls_pt_layers.0.gamma_1', 'cls_pt_layers.0.gamma_2', 'cls_pt_layers.0.norm1.weight', 'cls_pt_layers.0.norm1.bias', 'cls_pt_layers.0.attn.q_bias', 'cls_pt_layers.0.attn.v_bias', 'cls_pt_layers.0.attn.qkv.weight', 'cls_pt_layers.0.attn.proj.weight', 'cls_pt_layers.0.attn.proj.bias', 'cls_pt_layers.0.norm2.weight', 'cls_pt_layers.0.norm2.bias', 'cls_pt_layers.0.mlp.fc1.weight', 'cls_pt_layers.0.mlp.fc1.bias', 'cls_pt_layers.0.mlp.fc2.weight', 'cls_pt_layers.0.mlp.fc2.bias', 'cls_pt_layers.1.gamma_1', 'cls_pt_layers.1.gamma_2', 'cls_pt_layers.1.norm1.weight', 'cls_pt_layers.1.norm1.bias', 'cls_pt_layers.1.attn.q_bias', 'cls_pt_layers.1.attn.v_bias', 'cls_pt_layers.1.attn.qkv.weight', 'cls_pt_layers.1.attn.proj.weight', 'cls_pt_layers.1.attn.proj.bias', 'cls_pt_layers.1.norm2.weight', 'cls_pt_layers.1.norm2.bias', 'cls_pt_layers.1.mlp.fc1.weight', 'cls_pt_layers.1.mlp.fc1.bias', 'cls_pt_layers.1.mlp.fc2.weight', 'cls_pt_layers.1.mlp.fc2.bias', 'blocks.2.gamma_1', 'blocks.2.gamma_2', 'blocks.2.norm1.weight', 'blocks.2.norm1.bias', 'blocks.2.attn.q_bias', 'blocks.2.attn.v_bias', 'blocks.2.attn.qkv.weight', 'blocks.2.attn.proj.weight', 'blocks.2.attn.proj.bias', 'blocks.2.norm2.weight', 'blocks.2.norm2.bias', 'blocks.2.mlp.fc1.weight', 'blocks.2.mlp.fc1.bias', 'blocks.2.mlp.fc2.weight', 'blocks.2.mlp.fc2.bias', 'blocks.3.gamma_1', 'blocks.3.gamma_2', 'blocks.3.norm1.weight', 'blocks.3.norm1.bias', 'blocks.3.attn.q_bias', 'blocks.3.attn.v_bias', 'blocks.3.attn.qkv.weight', 'blocks.3.attn.proj.weight', 'blocks.3.attn.proj.bias', 'blocks.3.norm2.weight', 'blocks.3.norm2.bias', 'blocks.3.mlp.fc1.weight', 'blocks.3.mlp.fc1.bias', 'blocks.3.mlp.fc2.weight', 'blocks.3.mlp.fc2.bias', 'blocks.4.gamma_1', 'blocks.4.gamma_2', 'blocks.4.norm1.weight', 'blocks.4.norm1.bias', 'blocks.4.attn.q_bias', 'blocks.4.attn.v_bias', 'blocks.4.attn.qkv.weight', 'blocks.4.attn.proj.weight', 'blocks.4.attn.proj.bias', 'blocks.4.norm2.weight', 'blocks.4.norm2.bias', 'blocks.4.mlp.fc1.weight', 'blocks.4.mlp.fc1.bias', 'blocks.4.mlp.fc2.weight', 'blocks.4.mlp.fc2.bias', 'blocks.5.gamma_1', 'blocks.5.gamma_2', 'blocks.5.norm1.weight', 'blocks.5.norm1.bias', 'blocks.5.attn.q_bias', 'blocks.5.attn.v_bias', 'blocks.5.attn.qkv.weight', 'blocks.5.attn.proj.weight', 'blocks.5.attn.proj.bias', 'blocks.5.norm2.weight', 'blocks.5.norm2.bias', 'blocks.5.mlp.fc1.weight', 'blocks.5.mlp.fc1.bias', 'blocks.5.mlp.fc2.weight', 'blocks.5.mlp.fc2.bias', 'blocks.6.gamma_1', 'blocks.6.gamma_2', 'blocks.6.norm1.weight', 'blocks.6.norm1.bias', 'blocks.6.attn.q_bias', 'blocks.6.attn.v_bias', 'blocks.6.attn.qkv.weight', 'blocks.6.attn.proj.weight', 'blocks.6.attn.proj.bias', 'blocks.6.norm2.weight', 'blocks.6.norm2.bias', 'blocks.6.mlp.fc1.weight', 'blocks.6.mlp.fc1.bias', 'blocks.6.mlp.fc2.weight', 'blocks.6.mlp.fc2.bias', 'blocks.7.gamma_1', 'blocks.7.gamma_2', 'blocks.7.norm1.weight', 'blocks.7.norm1.bias', 'blocks.7.attn.q_bias', 'blocks.7.attn.v_bias', 'blocks.7.attn.qkv.weight', 'blocks.7.attn.proj.weight', 'blocks.7.attn.proj.bias', 'blocks.7.norm2.weight', 'blocks.7.norm2.bias', 'blocks.7.mlp.fc1.weight', 'blocks.7.mlp.fc1.bias', 'blocks.7.mlp.fc2.weight', 'blocks.7.mlp.fc2.bias', 'blocks.8.gamma_1', 'blocks.8.gamma_2', 'blocks.8.norm1.weight', 'blocks.8.norm1.bias', 'blocks.8.attn.q_bias', 'blocks.8.attn.v_bias', 'blocks.8.attn.qkv.weight', 'blocks.8.attn.proj.weight', 'blocks.8.attn.proj.bias', 'blocks.8.norm2.weight', 'blocks.8.norm2.bias', 'blocks.8.mlp.fc1.weight', 'blocks.8.mlp.fc1.bias', 'blocks.8.mlp.fc2.weight', 'blocks.8.mlp.fc2.bias', 'blocks.9.gamma_1', 'blocks.9.gamma_2', 'blocks.9.norm1.weight', 'blocks.9.norm1.bias', 'blocks.9.attn.q_bias', 'blocks.9.attn.v_bias', 'blocks.9.attn.qkv.weight', 'blocks.9.attn.proj.weight', 'blocks.9.attn.proj.bias', 'blocks.9.norm2.weight', 'blocks.9.norm2.bias', 'blocks.9.mlp.fc1.weight', 'blocks.9.mlp.fc1.bias', 'blocks.9.mlp.fc2.weight', 'blocks.9.mlp.fc2.bias', 'blocks.10.gamma_1', 'blocks.10.gamma_2', 'blocks.10.norm1.weight', 'blocks.10.norm1.bias', 'blocks.10.attn.q_bias', 'blocks.10.attn.v_bias', 'blocks.10.attn.qkv.weight', 'blocks.10.attn.proj.weight', 'blocks.10.attn.proj.bias', 'blocks.10.norm2.weight', 'blocks.10.norm2.bias', 'blocks.10.mlp.fc1.weight', 'blocks.10.mlp.fc1.bias', 'blocks.10.mlp.fc2.weight', 'blocks.10.mlp.fc2.bias', 'blocks.11.gamma_1', 'blocks.11.gamma_2', 'blocks.11.norm1.weight', 'blocks.11.norm1.bias', 'blocks.11.attn.q_bias', 'blocks.11.attn.v_bias', 'blocks.11.attn.qkv.weight', 'blocks.11.attn.proj.weight', 'blocks.11.attn.proj.bias', 'blocks.11.norm2.weight', 'blocks.11.norm2.bias', 'blocks.11.mlp.fc1.weight', 'blocks.11.mlp.fc1.bias', 'blocks.11.mlp.fc2.weight', 'blocks.11.mlp.fc2.bias', 'blocks.0.attn.relative_position_bias_table', 'blocks.1.attn.relative_position_bias_table', 'norm.weight', 'norm.bias']
+Available keys in the state dictionary:
+cls_token
+patch_embed.proj.weight
+patch_embed.proj.bias
+blocks.0.gamma_1
+blocks.0.gamma_2
+blocks.0.norm1.weight
+blocks.0.norm1.bias
+blocks.0.attn.q_bias
+blocks.0.attn.v_bias
+blocks.0.attn.qkv.weight
+blocks.0.attn.proj.weight
+blocks.0.attn.proj.bias
+blocks.0.norm2.weight
+blocks.0.norm2.bias
+blocks.0.mlp.fc1.weight
+blocks.0.mlp.fc1.bias
+blocks.0.mlp.fc2.weight
+blocks.0.mlp.fc2.bias
+blocks.1.gamma_1
+blocks.1.gamma_2
+blocks.1.norm1.weight
+blocks.1.norm1.bias
+blocks.1.attn.q_bias
+blocks.1.attn.v_bias
+blocks.1.attn.qkv.weight
+blocks.1.attn.proj.weight
+blocks.1.attn.proj.bias
+blocks.1.norm2.weight
+blocks.1.norm2.bias
+blocks.1.mlp.fc1.weight
+blocks.1.mlp.fc1.bias
+blocks.1.mlp.fc2.weight
+blocks.1.mlp.fc2.bias
+fc_norm.weight
+fc_norm.bias
+head.weight
+head.bias
+Model = VisionTransformerECG(
+  (patch_embed): PatchEmbed1D(
+    (proj): Conv1d(12, 768, kernel_size=(64,), stride=(64,))
+  )
+  (pos_drop): Dropout(p=0.0, inplace=False)
+  (blocks): ModuleList(
+    (0): Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU()
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+    (1): Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): DropPath(p=0.9800000190734863)
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU()
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+  )
+  (norm): Identity()
+  (fc_norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+  (head): Linear(in_features=768, out_features=2, bias=True)
+)
+number of params: 14771714
+LR = 0.00005000
+Batch size = 2048
+Update frequent = 1
+Number of training examples = 10000
+Number of training training per epoch = 4
+Assigned values = [0.421875, 0.5625, 0.75, 1.0]
+Skip weight decay name marked in model: {'pos_embed', 'cls_token'}
+Param groups = {
+  "layer_0_no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "cls_token",
+      "patch_embed.proj.bias"
+    ],
+    "lr_scale": 0.421875
+  },
+  "layer_0_decay": {
+    "weight_decay": 0.05,
+    "params": [
+      "patch_embed.proj.weight"
+    ],
+    "lr_scale": 0.421875
+  },
+  "layer_1_no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "blocks.0.gamma_1",
+      "blocks.0.gamma_2",
+      "blocks.0.norm1.weight",
+      "blocks.0.norm1.bias",
+      "blocks.0.attn.q_bias",
+      "blocks.0.attn.v_bias",
+      "blocks.0.attn.proj.bias",
+      "blocks.0.norm2.weight",
+      "blocks.0.norm2.bias",
+      "blocks.0.mlp.fc1.bias",
+      "blocks.0.mlp.fc2.bias"
+    ],
+    "lr_scale": 0.5625
+  },
+  "layer_1_decay": {
+    "weight_decay": 0.05,
+    "params": [
+      "blocks.0.attn.qkv.weight",
+      "blocks.0.attn.proj.weight",
+      "blocks.0.mlp.fc1.weight",
+      "blocks.0.mlp.fc2.weight"
+    ],
+    "lr_scale": 0.5625
+  },
+  "layer_2_no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "blocks.1.gamma_1",
+      "blocks.1.gamma_2",
+      "blocks.1.norm1.weight",
+      "blocks.1.norm1.bias",
+      "blocks.1.attn.q_bias",
+      "blocks.1.attn.v_bias",
+      "blocks.1.attn.proj.bias",
+      "blocks.1.norm2.weight",
+      "blocks.1.norm2.bias",
+      "blocks.1.mlp.fc1.bias",
+      "blocks.1.mlp.fc2.bias"
+    ],
+    "lr_scale": 0.75
+  },
+  "layer_2_decay": {
+    "weight_decay": 0.05,
+    "params": [
+      "blocks.1.attn.qkv.weight",
+      "blocks.1.attn.proj.weight",
+      "blocks.1.mlp.fc1.weight",
+      "blocks.1.mlp.fc2.weight"
+    ],
+    "lr_scale": 0.75
+  },
+  "layer_3_no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "fc_norm.weight",
+      "fc_norm.bias",
+      "head.bias"
+    ],
+    "lr_scale": 1.0
+  },
+  "layer_3_decay": {
+    "weight_decay": 0.05,
+    "params": [
+      "head.weight"
+    ],
+    "lr_scale": 1.0
+  }
+}
+Optimizer config: {'lr': 5e-05, 'weight_decay': 0.0, 'eps': 1e-08}
+Use step level LR scheduler!
+Set warmup steps = 80
+Set warmup steps = 0
+Max WD = 0.0500000, Min WD = 0.0500000
+criterion = LabelSmoothingCrossEntropy()
+Auto resume checkpoint: 
+Start training for 600 epochs
+Traceback (most recent call last):
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/run_class_finetuning.py", line 694, in <module>
+    main(opts, ds_init)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/run_class_finetuning.py", line 632, in main
+Traceback (most recent call last):
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/run_class_finetuning.py", line 694, in <module>
+    train_stats = train_one_epoch(
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/engine_for_finetuning.py", line 86, in train_one_epoch
+    loss, output = train_class_batch(
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/engine_for_finetuning.py", line 30, in train_class_batch
+    outputs = model(samples)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+        main(opts, ds_init)result = self.forward(*input, **kwargs)
+
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/run_class_finetuning.py", line 632, in main
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/parallel/distributed.py", line 619, in forward
+    output = self.module(*inputs[0], **kwargs[0])
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    train_stats = train_one_epoch(
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/engine_for_finetuning.py", line 86, in train_one_epoch
+    loss, output = train_class_batch(
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/engine_for_finetuning.py", line 30, in train_class_batch
+    result = self.forward(*input, **kwargs)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 767, in forward
+    outputs = model(samples)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+        result = self.forward(*input, **kwargs)x = self.forward_features(x, return_patch_tokens=return_patch_tokens, return_all_tokens=return_all_tokens, **kwargs)
+
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/parallel/distributed.py", line 619, in forward
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 734, in forward_features
+    output = self.module(*inputs[0], **kwargs[0])
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    x = blk(x, rel_pos_bias=rel_pos_bias)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 767, in forward
+    result = self.forward(*input, **kwargs)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 166, in forward
+    x = x + self.drop_path(self.gamma_1 * self.attn(self.norm1(x), rel_pos_bias=rel_pos_bias))
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    x = self.forward_features(x, return_patch_tokens=return_patch_tokens, return_all_tokens=return_all_tokens, **kwargs)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 734, in forward_features
+    result = self.forward(*input, **kwargs)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/normalization.py", line 169, in forward
+    x = blk(x, rel_pos_bias=rel_pos_bias)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    return F.layer_norm(
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/functional.py", line 2094, in layer_norm
+    result = self.forward(*input, **kwargs)
+  File "/data/szyl/ecg/beit2_finetun_xinshuai_linchuangBest2p/modeling_finetune.py", line 166, in forward
+    x = x + self.drop_path(self.gamma_1 * self.attn(self.norm1(x), rel_pos_bias=rel_pos_bias))
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/modules/normalization.py", line 169, in forward
+    return F.layer_norm(
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/nn/functional.py", line 2094, in layer_norm
+    return torch.layer_norm(input, normalized_shape, weight, bias, eps,
+    return torch.layer_norm(input, normalized_shape, weight, bias, eps,RuntimeError
+: Given normalized_shape=[768], expected input with shape [*, 768], but got input of size[1024, 4096, 12]
+RuntimeError: Given normalized_shape=[768], expected input with shape [*, 768], but got input of size[1024, 4096, 12]
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/distributed/launch.py", line 260, in <module>
+    main()
+  File "/root/anaconda3/envs/ecg_beit2/lib/python3.9/site-packages/torch/distributed/launch.py", line 255, in main
+    raise subprocess.CalledProcessError(returncode=process.returncode,
+subprocess.CalledProcessError: Command '['/root/anaconda3/envs/ecg_beit2/bin/python', '-u', 'run_class_finetuning.py', '--local_rank=1', '--nb_classes', '2', '--output_dir', '/data/szyl/result/results_finetun_xinshuai_811s43/', '--log_dir', '/data/szyl/result/results_finetun_xinshuai_811s43/', '--model', 'beit_base_patch16_ECG', '--weight_decay', '0.05', '--finetune', '/data/szyl/result/ecg_pre_p64/checkpoint-1019.pth', '--batch_size', '1024', '--lr', '5e-5', '--update_freq', '1', '--warmup_epochs', '20', '--epochs', '600', '--layer_decay', '0.75', '--drop_path', '0.98', '--mixup', '0.', '--cutmix', '0.', '--imagenet_default_mean_and_std', '--dist_eval', '--save_ckpt_freq', '10']' returned non-zero exit status 1.
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
