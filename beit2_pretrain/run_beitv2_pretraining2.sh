@@ -1,0 +1,24 @@
+nohup env CUDA_VISIBLE_DEVICES=3,4,5,6,7 python -m torch.distributed.launch --nproc_per_node=5 run_beitv2_pretraining.py \
+        --output_dir /data/tanqiao/results_pre_ecg_8192_1/ \
+        --log_dir /data/tanqiao/results_pre_ecg_8192_1/ \
+        --model beit_base_patch64_ECG_cls_pt \
+        --shared_lm_head True \
+        --early_layers 9 \
+        --head_layers 2 \
+        --num_mask_patches 25 \
+        --second_input_size 224 \
+        --second_interpolation bicubic \
+        --min_crop_scale 0.2 \
+        --tokenizer_model vqkd_encoder_base_decoder_1x768x12_ECG \
+        --tokenizer_weight /data/tanqiao/beit_token/checkpoint-8192-B16-2.pth \
+        --batch_size 16 \
+        --lr 1.5e-3 \
+        --warmup_epochs 10 \
+        --clip_grad 3.0 \
+        --drop_path 0.1 \
+        --layer_scale_init_value 0.1 \
+        --imagenet_default_mean_and_std \
+        --opt_betas 0.9 0.999 \
+        --opt_eps 1e-8  \
+        --epochs 1800 \
+        --save_ckpt_freq 20 &> output.log &
