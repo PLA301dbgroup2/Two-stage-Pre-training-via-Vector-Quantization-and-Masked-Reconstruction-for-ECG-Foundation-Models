@@ -1,0 +1,22 @@
+CUDA_VISIBLE_DEVICES=6,7 python -m torch.distributed.launch --nproc_per_node=2 run_vqkd_training.py \
+    --data_set /data/tanqiao/ImageNet/ \
+    --data_path /data/tanqiao/ImageNet/train/ \
+    --eval_data_path /data/tanqiao/ImageNet/train/ \
+    --output_dir /data/tanqiao/results/ \
+    --log_dir /data/tanqiao/results/ \
+    --process_type default \
+    --train_interpolation bicubic \
+    --min_crop_scale 0.08 \
+    --model vqkd_encoder_base_decoder_1x768x12_ECG \
+    --teacher_input_size 224 \
+    --codebook_n_emd 64  \
+    --codebook_emd_dim 32 \
+    --quantize_kmeans_init \
+    --rec_loss_type cosine \
+    --batch_size 128 \
+    --opt adamw \
+    --opt_betas 0.9 0.99 \
+    --weight_decay 1e-4  \
+    --warmup_epochs 10 \
+    --epochs 100 \
+    --save_ckpt_freq 10

@@ -1,0 +1,19 @@
+CUDA_VISIBLE_DEVICES=6,7 python -m torch.distributed.launch --nproc_per_node=2 run_class_finetuning.py \
+        --nb_classes 5 \
+        --output_dir /data/tanqiao/result_finetun_ecg/ \
+        --log_dir /data/tanqiao/result_finetun_ecg/ \
+        --model beit_base_patch16_ECG \
+        --weight_decay 0.05 \
+        --finetune /data/tanqiao/results_pre_ecg/checkpoint-29.pth \
+        --batch_size 32 \
+        --lr 5e-5 \
+        --update_freq 1 \
+        --warmup_epochs 20 \
+        --epochs 40 \
+        --layer_decay 0.75 \
+        --drop_path 0.1 \
+        --mixup 0. \
+        --cutmix 0. \
+        --imagenet_default_mean_and_std \
+        --dist_eval \
+        --save_ckpt_freq 10 
